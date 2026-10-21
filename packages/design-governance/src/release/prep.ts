@@ -99,15 +99,17 @@ export interface PrepOptions {
 
 export interface PrepIO {
   log(line: string): void
-  /** Runs governance verify for every adapter; returns the exit status. */
-  verify(family: string): number
+  /** Runs governance verify for every adapter from the repository root; returns the exit status. */
+  verify(repoRoot: string, family: string): number
   now(): Date
 }
 
 const defaultIO: PrepIO = {
   log: (line) => console.error(line),
-  verify: (family) =>
+  // The root script only exists at the repository root, not in the package folder pnpm runs this from.
+  verify: (repoRoot, family) =>
     spawnSync("pnpm", ["governance:verify", "--", "--family", family, "--adapter", "all"], {
+      cwd: repoRoot,
       stdio: "inherit",
     }).status ?? 1,
   now: () => new Date(),
@@ -153,7 +155,7 @@ export async function prepRelease(
     io.log(`Reusing run ${runId}: nothing it read has changed since it ran.`)
   } else {
     io.log(`Running governance verify for ${options.family} (all adapters)...`)
-    const status = io.verify(options.family)
+    const status = io.verify(repoRoot, options.family)
     if (status !== 0) io.log(`Verify exited with ${status}; packaging what it recorded.`)
     runId = currentRun(repoRoot, options.family)
     if (!runId)
