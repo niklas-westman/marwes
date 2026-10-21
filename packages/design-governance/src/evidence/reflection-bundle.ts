@@ -663,6 +663,8 @@ export interface WriteOptions extends BuildOptions {
   release: string
   build: number
   output: string
+  /** The release this one is compared with, so the viewer can show what changed. */
+  previousRelease?: string
 }
 
 const git = (repoRoot: string, ...args: string[]): string | undefined => {
@@ -705,7 +707,7 @@ export async function writeFamilyBundle(
       ? { branch: git(repoRoot, "rev-parse", "--abbrev-ref", "HEAD") }
       : {}),
     ...(git(repoRoot, "rev-parse", "HEAD") ? { commit: git(repoRoot, "rev-parse", "HEAD") } : {}),
-    previousRelease: null,
+    previousRelease: options.previousRelease ?? null,
     snapshotIds: (projection.snapshots ?? []).map((snapshot) => snapshot.id),
   }
   const withRelease = { ...projection, release }

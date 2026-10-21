@@ -17,6 +17,7 @@ function usage() {
     "  pnpm governance:ingest -- --family badge --dry-run",
     "  pnpm governance:check -- --family badge",
     "  pnpm governance:verify -- --family button --adapter all",
+    "  pnpm release:prep -- --family button   (bundle + zip for review)",
     "  pnpm governance:review -- --family button",
     "  pnpm governance:source:stage -- --family button --capture <manifest.json>",
     "  pnpm governance:visual",
@@ -168,6 +169,8 @@ function main() {
       "source-stage-preview",
       "source-apply",
       "source-recover",
+      "bundle",
+      "release-prep",
     ].includes(command)
   ) {
     const pnpm = process.platform === "win32" ? "pnpm.cmd" : "pnpm"

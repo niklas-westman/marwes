@@ -61,6 +61,7 @@
     "governance:source:apply": "node packages/design-governance/src/cli.mjs source-apply",
     "governance:source:recover": "node packages/design-governance/src/cli.mjs source-recover",
     "governance:inventory": "node packages/design-governance/src/cli.mjs inventory",
+    "release:prep": "node packages/design-governance/src/cli.mjs release-prep",
     "governance:check": "node packages/design-governance/src/cli.mjs check",
     "governance:visual": "node packages/design-governance/src/cli.mjs visual",
     "governance:ci": "node packages/design-governance/src/cli.mjs ci",

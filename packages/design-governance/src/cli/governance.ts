@@ -18,7 +18,16 @@ export async function main(args = process.argv.slice(2)) {
   for (let index = 0; index < args.length; index++) {
     const arg = args[index] ?? ""
     if (arg === "--") continue
-    if (["--json", "--all", "--strict", "--skip-browser-install"].includes(arg)) {
+    if (
+      [
+        "--json",
+        "--all",
+        "--strict",
+        "--skip-browser-install",
+        "--fresh",
+        "--allow-dirty",
+      ].includes(arg)
+    ) {
       options.set(arg, "true")
       continue
     }
@@ -34,6 +43,7 @@ export async function main(args = process.argv.slice(2)) {
         "--output",
         "--release",
         "--build",
+        "--previous",
         "--figma-sync",
       ].includes(arg) ||
       !args[index + 1] ||
@@ -48,6 +58,33 @@ export async function main(args = process.argv.slice(2)) {
   if (command === "inventory") {
     const { projectStatus } = await import("../evidence/project-status.js")
     console.log(JSON.stringify(projectStatus(repoRoot), null, 2))
+    return
+  }
+  if (command === "release-prep") {
+    const { prepRelease } = await import("../release/prep.js")
+    const figmaSync = options.get("--figma-sync")
+    const build = options.get("--build")
+    const release = options.get("--release")
+    const previousRelease = options.get("--previous")
+    const runId = options.get("--run")
+    const prepared = await prepRelease(repoRoot, {
+      family: requireValue(options.get("--family"), "release-prep requires --family"),
+      ...(release ? { release } : {}),
+      ...(build ? { build: Number(build) } : {}),
+      ...(previousRelease ? { previousRelease } : {}),
+      ...(runId ? { runId } : {}),
+      fresh: options.has("--fresh"),
+      allowDirty: options.has("--allow-dirty"),
+      ...(figmaSync ? { figmaSyncManifest: resolve(repoRoot, figmaSync) } : {}),
+    })
+    console.log(JSON.stringify(prepared, null, 2))
+    console.error(
+      `\nReady: ${prepared.zipPath} (${(prepared.zipBytes / 1e6).toFixed(1)} MB). Upload this file in the review console.`,
+    )
+    if (prepared.summary.failing > 0)
+      console.error(
+        `Note: ${prepared.summary.failing} required item(s) read as failing in this bundle.`,
+      )
     return
   }
   if (command === "bundle") {
