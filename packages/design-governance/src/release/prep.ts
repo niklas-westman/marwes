@@ -1,5 +1,14 @@
 import { execFileSync, spawnSync } from "node:child_process"
-import { existsSync, mkdtempSync, readdirSync, rmSync, statSync } from "node:fs"
+import {
+  closeSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  openSync,
+  readdirSync,
+  rmSync,
+  statSync,
+} from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { writeFamilyBundle } from "../evidence/reflection-bundle.js"
@@ -99,19 +108,28 @@ export interface PrepOptions {
 
 export interface PrepIO {
   log(line: string): void
-  /** Runs governance verify for every adapter from the repository root; returns the exit status. */
-  verify(repoRoot: string, family: string): number
+  /** Runs governance verify for every adapter from the repository root, its report into `logPath`; returns the exit status. */
+  verify(repoRoot: string, family: string, logPath: string): number
   now(): Date
 }
 
 const defaultIO: PrepIO = {
   log: (line) => console.error(line),
   // The root script only exists at the repository root, not in the package folder pnpm runs this from.
-  verify: (repoRoot, family) =>
-    spawnSync("pnpm", ["governance:verify", "--", "--family", family, "--adapter", "all"], {
-      cwd: repoRoot,
-      stdio: "inherit",
-    }).status ?? 1,
+  // Verify prints its whole report (hundreds of thousands of lines); it goes to a log, progress stays visible.
+  verify: (repoRoot, family, logPath) => {
+    const log = openSync(logPath, "w")
+    try {
+      return (
+        spawnSync("pnpm", ["governance:verify", "--", "--family", family, "--adapter", "all"], {
+          cwd: repoRoot,
+          stdio: ["ignore", log, "inherit"],
+        }).status ?? 1
+      )
+    } finally {
+      closeSync(log)
+    }
+  },
   now: () => new Date(),
 }
 
@@ -154,9 +172,19 @@ export async function prepRelease(
   if (runId) {
     io.log(`Reusing run ${runId}: nothing it read has changed since it ran.`)
   } else {
-    io.log(`Running governance verify for ${options.family} (all adapters)...`)
-    const status = io.verify(repoRoot, options.family)
-    if (status !== 0) io.log(`Verify exited with ${status}; packaging what it recorded.`)
+    mkdirSync(releasesRoot(repoRoot), { recursive: true })
+    const logPath = join(
+      releasesRoot(repoRoot),
+      `verify-${options.family}-${io.now().toISOString().replace(/[:.]/g, "-")}.log`,
+    )
+    io.log(
+      `Running governance verify for ${options.family} (all adapters, about 20 minutes for Button). Report: ${logPath}`,
+    )
+    const status = io.verify(repoRoot, options.family, logPath)
+    if (status !== 0)
+      io.log(
+        `Verify exited with ${status}: its own outcome folds coverage gaps into "blocked". The bundle reads proof and gaps separately; packaging the run it recorded.`,
+      )
     runId = currentRun(repoRoot, options.family)
     if (!runId)
       throw Error(`Verify produced no current run for ${options.family}; nothing to package.`)
