@@ -16,7 +16,7 @@ jobs:
   # Cheap, install-free: decides whether heavy jobs can be skipped (docs-only PRs)
   detect:
     name: detect scope
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
       heavy: ${{ steps.scope.outputs.heavy }}
@@ -42,7 +42,7 @@ jobs:
 
   changed-scope:
     name: changed-scope
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     if: github.event_name == 'pull_request'
     steps:
