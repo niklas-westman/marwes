@@ -22,7 +22,7 @@ permissions:
 jobs:
   static:
     name: static checks
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       CI: true
@@ -62,7 +62,7 @@ jobs:
 
   test:
     name: tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       CI: true
@@ -87,7 +87,7 @@ jobs:
 
   build:
     name: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       CI: true
@@ -118,7 +118,7 @@ jobs:
   reflection:
     name: cohesive reflection
     if: inputs.heavy
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       CI: true
@@ -153,7 +153,7 @@ jobs:
   consumer-smoke:
     name: consumer smoke / ${{ matrix.framework }}
     if: inputs.heavy
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
       fail-fast: false
