@@ -638,7 +638,7 @@ function cssVarForTokenName(tokenName, componentTokenName) {
     ["icon/muted", "--mw-color-icon-muted"],
     ["border/low", "--mw-color-border-low"],
     ["border/default", "--mw-color-border"],
-    ["border/medium", "--mw-color-border-subtle"],
+    ["border/medium", "--mw-color-border-medium"],
     ["border/strong", "--mw-color-border-strong"],
     ["border/brand", "--mw-color-border-brand"],
     ["focus/ring", "--mw-color-focus"],
