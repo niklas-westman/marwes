@@ -25,7 +25,7 @@ jobs:
   # Publish packages to npm after CI passes
   release:
     name: publish
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     needs: [ci]
 
