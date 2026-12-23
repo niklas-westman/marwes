@@ -1,5 +1,9 @@
 ---
+"@marwes-ui/core": patch
 "@marwes-ui/presets": patch
+"@marwes-ui/react": patch
+"@marwes-ui/vue": patch
+"@marwes-ui/svelte": patch
 ---
 
 Align the Radio border with Figma: the default state now uses the medium border
