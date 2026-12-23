@@ -4,7 +4,7 @@
  *
  * Tokens (from Figma nodes.json):
  *   radio/surface (light): #f9fafb    (dark): #141414
- *   radio/border  (light): #d8d8d8    (dark): #474747
+ *   radio/border  (light): #00000033  (dark): #ffffff4d  (= border-medium)
  *   radio/dot     (light): #2f31fc    (dark): #5859fc  (= primary-base)
  *   radio/label   (light): #141414    (dark): #f9fafb  (= text)
  *   Dimensions: 18×18px circle, 10px inner dot (from Figma)
@@ -12,7 +12,7 @@
 
 .mw-radio {
   --mw-radio-surface: var(--mw-color-surface-subtle);
-  --mw-radio-border: var(--mw-color-border-low);
+  --mw-radio-border: var(--mw-color-border-medium);
   --mw-radio-dot: var(--mw-color-primary-base, #2f31fc);
 
   /* Reset native appearance */
@@ -113,7 +113,7 @@
 
 .mw-theme--dark .mw-radio {
   --mw-radio-surface: var(--mw-color-surface-primary);
-  --mw-radio-border: var(--mw-color-border-low);
+  --mw-radio-border: var(--mw-color-border-medium);
 }
 
 .mw-theme--dark .mw-radio:hover:not(:disabled) {
@@ -127,5 +127,5 @@
 
 .mw-radio:disabled,
 .mw-radio.mw-radio--disabled {
-  --mw-radio-border: var(--mw-color-border-medium);
+  --mw-radio-border: var(--mw-color-border-low);
 }
