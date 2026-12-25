@@ -81,6 +81,8 @@
   color: var(--mw-color-text, #141414);
 }
 
+/* The first selector covers options composed by hand, without the option-content wrapper */
+.mw-radio-group-field__option > .mw-radio:disabled ~ *,
 .mw-radio:disabled ~ .mw-radio-group-field__option-content .mw-radio-group-field__option-label,
 .mw-radio:disabled
   ~ .mw-radio-group-field__option-content

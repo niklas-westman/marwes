@@ -42,6 +42,7 @@ describe("firstEdition radio css contract", () => {
     expect(css).toMatch(
       /\.mw-radio:disabled[^{]+__option-label,[^{]+__option-description\s*\{\s*color: var\(--mw-color-text-disabled\);/,
     )
+    expect(css).toContain(".mw-radio-group-field__option > .mw-radio:disabled ~ *,")
     expect(css).not.toContain("opacity:")
   })
 
