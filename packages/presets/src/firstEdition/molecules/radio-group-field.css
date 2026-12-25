@@ -68,10 +68,29 @@
   color: inherit;
 }
 
+/* Option text follows the state of its own radio (Figma radio/label and radio/hint) */
+.mw-radio:hover:not(:disabled)
+  ~ .mw-radio-group-field__option-content
+  .mw-radio-group-field__option-label {
+  color: var(--mw-color-text-muted);
+}
+
+.mw-radio:active:not(:disabled)
+  ~ .mw-radio-group-field__option-content
+  .mw-radio-group-field__option-label {
+  color: var(--mw-color-text, #141414);
+}
+
+.mw-radio:disabled ~ .mw-radio-group-field__option-content .mw-radio-group-field__option-label,
+.mw-radio:disabled
+  ~ .mw-radio-group-field__option-content
+  .mw-radio-group-field__option-description {
+  color: var(--mw-color-text-disabled);
+}
+
 /* State modifiers */
 .mw-radio-group-field--disabled .mw-radio-group-field__option {
   cursor: not-allowed;
-  opacity: 0.7;
 }
 
 .mw-radio-group-field--invalid .mw-radio-group-field__label .mw-text,

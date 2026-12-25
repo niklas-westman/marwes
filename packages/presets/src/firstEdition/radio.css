@@ -11,7 +11,7 @@
  *                  disabled: border-low #00000026 / #ffffff26
  *                  error: status-error-icon #d90429 / #ff2847
  *   radio/dot      primary-base #2f31fc, disabled: primary-disabled #8182fc4d
- *   Dimensions: 18×18px circle, 10px inner dot (Figma ring is 1.5px inside; CSS draws 1px)
+ *   Dimensions: 18×18px circle, 1.5px ring drawn inside, 10px inner dot
  */
 
 .mw-radio {
@@ -31,13 +31,15 @@
   height: 18px;
   border-radius: 50%;
   margin: 0;
-  border: 1px solid var(--mw-radio-border);
+  border: 0;
+  /* Inset shadow, not border: browsers round a 1.5px border down to 1px on 1x screens */
+  box-shadow: inset 0 0 0 1.5px var(--mw-radio-border);
   background: var(--mw-radio-surface);
 
   cursor: pointer;
   vertical-align: middle;
   flex-shrink: 0;
-  transition: border-color 150ms ease, background 150ms ease;
+  transition: box-shadow 150ms ease, background 150ms ease;
   font-family: var(--mw-font-primary, inherit);
 }
 
@@ -56,11 +58,6 @@
    CHECKED STATE
    ============================================ */
 
-.mw-radio:checked {
-  border-color: var(--mw-radio-border);
-  background: var(--mw-radio-surface);
-}
-
 .mw-radio:checked::before {
   transform: scale(1);
 }
@@ -70,11 +67,11 @@
    ============================================ */
 
 .mw-radio:hover:not(:disabled) {
-  border-color: var(--mw-color-border-strong);
+  --mw-radio-border: var(--mw-color-border-strong);
 }
 
 .mw-radio:active:not(:disabled) {
-  border-color: var(--mw-color-border-brand);
+  --mw-radio-border: var(--mw-color-border-brand);
 }
 
 /* ============================================
@@ -106,7 +103,7 @@
 
 .mw-radio--invalid:not(:disabled),
 .mw-radio[aria-invalid="true"]:not(:disabled) {
-  border-color: var(--mw-color-status-error-icon);
+  --mw-radio-border: var(--mw-color-status-error-icon);
 }
 
 .mw-radio:checked.mw-radio--invalid:not(:disabled)::before,
@@ -118,7 +115,12 @@
    FORCED COLORS
    ============================================ */
 
+/* Shadows are removed in forced colors, so the ring becomes a real border */
 @media (forced-colors: active) {
+  .mw-radio {
+    border: 1px solid CanvasText;
+  }
+
   .mw-radio:disabled,
   .mw-radio.mw-radio--disabled {
     border-color: GrayText;
