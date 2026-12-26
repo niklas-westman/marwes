@@ -36,6 +36,18 @@ describe("firstEdition radio css contract", () => {
     expect(forcedColors).toContain("border-color: GrayText;")
   })
 
+  it("keeps the selected dot visible in forced colors, where backgrounds are replaced", () => {
+    const css = readFileSync(radioCssPath, "utf8")
+    const forcedColors = css.slice(css.indexOf("@media (forced-colors: active)"))
+
+    expect(forcedColors).toMatch(/\.mw-radio::before\s*\{\s*background: CanvasText;/)
+    expect(forcedColors).toMatch(/\.mw-radio--disabled::before\s*\{\s*background: GrayText;/)
+    // Other rules recolor the dot through the variable, so they cannot outrank the system colors.
+    expect(css.slice(0, css.indexOf("@media (forced-colors: active)"))).not.toMatch(
+      /:checked[^{]*::before\s*\{[^}]*background/,
+    )
+  })
+
   it("colors disabled option text instead of fading the whole option", () => {
     const css = readFileSync(radioGroupFieldCssPath, "utf8")
 
