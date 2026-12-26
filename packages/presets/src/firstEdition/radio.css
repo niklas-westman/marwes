@@ -1,18 +1,22 @@
 /*
  * Radio Component Styles
- * Figma: 1368:6734 (light) / 1368:6900 (dark)
+ * Figma: 1368:6734 (light) / 2276:51787 (dark)
  *
- * Tokens (from Figma nodes.json):
- *   radio/surface (light): #f9fafb    (dark): #141414
- *   radio/border  (light): #d8d8d8    (dark): #474747
- *   radio/dot     (light): #2f31fc    (dark): #5859fc  (= primary-base)
- *   radio/label   (light): #141414    (dark): #f9fafb  (= text)
- *   Dimensions: 18×18px circle, 10px inner dot (from Figma)
+ * Figma variables (light / dark):
+ *   radio/surface  surface-primary #ffffff / #0f0f0f
+ *                  disabled: surface-subtle #f5f5f5 / #050505
+ *   radio/border   border-medium #00000033 / #ffffff4d
+ *                  hover: border-strong #00000066 / #ffffff66
+ *                  pressed: border-brand #2f31fc / #5859fc
+ *                  disabled: border-low #00000026 / #ffffff26
+ *                  error: status-error-icon #d90429 / #ff2847
+ *   radio/dot      primary-base #2f31fc, disabled: primary-disabled #8182fc4d
+ *   Dimensions: 18×18px circle, 1.5px ring drawn inside, 10px inner dot
  */
 
 .mw-radio {
-  --mw-radio-surface: var(--mw-color-surface-subtle);
-  --mw-radio-border: var(--mw-color-border-low);
+  --mw-radio-surface: var(--mw-color-surface-primary);
+  --mw-radio-border: var(--mw-color-border-medium);
   --mw-radio-dot: var(--mw-color-primary-base, #2f31fc);
 
   /* Reset native appearance */
@@ -27,13 +31,15 @@
   height: 18px;
   border-radius: 50%;
   margin: 0;
-  border: 1px solid var(--mw-radio-border);
+  border: 0;
+  /* Inset shadow, not border: browsers round a 1.5px border down to 1px on 1x screens */
+  box-shadow: inset 0 0 0 1.5px var(--mw-radio-border);
   background: var(--mw-radio-surface);
 
   cursor: pointer;
   vertical-align: middle;
   flex-shrink: 0;
-  transition: border-color 150ms ease, background 150ms ease;
+  transition: box-shadow 150ms ease, background 150ms ease;
   font-family: var(--mw-font-primary, inherit);
 }
 
@@ -52,11 +58,6 @@
    CHECKED STATE
    ============================================ */
 
-.mw-radio:checked {
-  border-color: var(--mw-radio-border);
-  background: var(--mw-radio-surface);
-}
-
 .mw-radio:checked::before {
   transform: scale(1);
 }
@@ -66,11 +67,11 @@
    ============================================ */
 
 .mw-radio:hover:not(:disabled) {
-  border-color: var(--mw-color-border-strong);
+  --mw-radio-border: var(--mw-color-border-strong);
 }
 
 .mw-radio:active:not(:disabled) {
-  border-color: var(--mw-color-border-brand);
+  --mw-radio-border: var(--mw-color-border-brand);
 }
 
 /* ============================================
@@ -87,9 +88,12 @@
    ============================================ */
 
 .mw-radio:disabled,
-.mw-radio--disabled {
+.mw-radio.mw-radio--disabled {
+  --mw-radio-surface: var(--mw-color-surface-subtle);
+  --mw-radio-border: var(--mw-color-border-low);
+  --mw-radio-dot: var(--mw-color-primary-disabled);
+
   cursor: not-allowed;
-  opacity: 0.2;
   color: var(--mw-color-text-disabled);
 }
 
@@ -97,35 +101,28 @@
    INVALID STATE
    ============================================ */
 
-.mw-radio--invalid,
-.mw-radio[aria-invalid="true"] {
-  border-color: var(--mw-color-danger-base);
+.mw-radio--invalid:not(:disabled),
+.mw-radio[aria-invalid="true"]:not(:disabled) {
+  --mw-radio-border: var(--mw-color-status-error-icon);
 }
 
-.mw-radio:checked.mw-radio--invalid::before,
-.mw-radio:checked[aria-invalid="true"]::before {
+.mw-radio:checked.mw-radio--invalid:not(:disabled)::before,
+.mw-radio:checked[aria-invalid="true"]:not(:disabled)::before {
   background: var(--mw-color-danger-base);
 }
 
 /* ============================================
-   DARK MODE OVERRIDES
+   FORCED COLORS
    ============================================ */
 
-.mw-theme--dark .mw-radio {
-  --mw-radio-surface: var(--mw-color-surface-primary);
-  --mw-radio-border: var(--mw-color-border-low);
-}
+/* Shadows are removed in forced colors, so the ring becomes a real border */
+@media (forced-colors: active) {
+  .mw-radio {
+    border: 1px solid CanvasText;
+  }
 
-.mw-theme--dark .mw-radio:hover:not(:disabled) {
-  border-color: color-mix(in srgb, var(--mw-color-text) 40%, var(--mw-radio-dot));
-}
-
-.mw-theme--dark .mw-radio:disabled,
-.mw-theme--dark .mw-radio--disabled {
-  opacity: 0.4;
-}
-
-.mw-radio:disabled,
-.mw-radio.mw-radio--disabled {
-  --mw-radio-border: var(--mw-color-border-medium);
+  .mw-radio:disabled,
+  .mw-radio.mw-radio--disabled {
+    border-color: GrayText;
+  }
 }
