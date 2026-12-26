@@ -15,6 +15,16 @@ const checkboxGroupFieldCssPath = resolve(
 )
 
 describe("firstEdition checkbox css contract", () => {
+  it("keeps the box and mark visible in forced colors", () => {
+    const css = readFileSync(checkboxCssPath, "utf8")
+    const forcedColors = css.slice(css.indexOf("@media (forced-colors: active)"))
+
+    expect(forcedColors).toMatch(/\.mw-checkbox\s*\{\s*border: 1px solid CanvasText;/)
+    expect(forcedColors).toMatch(/\.mw-checkbox::before\s*\{\s*background: CanvasText;/)
+    expect(forcedColors).toMatch(/border-color: GrayText;\s*opacity: 1;/)
+    expect(forcedColors).toMatch(/\.mw-checkbox--disabled::before\s*\{\s*background: GrayText;/)
+  })
+
   it("uses the primary label token for the checked indicator", () => {
     const css = readFileSync(checkboxCssPath, "utf8")
 

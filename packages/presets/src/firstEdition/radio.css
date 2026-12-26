@@ -104,25 +104,31 @@
 .mw-radio--invalid:not(:disabled),
 .mw-radio[aria-invalid="true"]:not(:disabled) {
   --mw-radio-border: var(--mw-color-status-error-icon);
-}
-
-.mw-radio:checked.mw-radio--invalid:not(:disabled)::before,
-.mw-radio:checked[aria-invalid="true"]:not(:disabled)::before {
-  background: var(--mw-color-danger-base);
+  --mw-radio-dot: var(--mw-color-danger-base);
 }
 
 /* ============================================
    FORCED COLORS
    ============================================ */
 
-/* Shadows are removed in forced colors, so the ring becomes a real border */
+/* Shadows are removed and backgrounds are replaced in forced colors, so the ring
+   becomes a real border and the dot uses system colors, which are kept. */
 @media (forced-colors: active) {
   .mw-radio {
     border: 1px solid CanvasText;
   }
 
+  .mw-radio::before {
+    background: CanvasText;
+  }
+
   .mw-radio:disabled,
   .mw-radio.mw-radio--disabled {
     border-color: GrayText;
+  }
+
+  .mw-radio:disabled::before,
+  .mw-radio.mw-radio--disabled::before {
+    background: GrayText;
   }
 }
