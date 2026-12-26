@@ -226,3 +226,32 @@
 .mw-checkbox:hover:not(:disabled):not(:checked):not(:indeterminate) {
   background: var(--mw-color-surface);
 }
+
+/* ============================================
+   FORCED COLORS
+   ============================================ */
+
+/* Shadows are removed and backgrounds are replaced in forced colors, so the box
+   becomes a real border and the mark uses system colors, which are kept. */
+@media (forced-colors: active) {
+  .mw-checkbox {
+    border: 1px solid CanvasText;
+  }
+
+  .mw-checkbox::before {
+    background: CanvasText;
+  }
+
+  .mw-checkbox:disabled,
+  .mw-checkbox.mw-checkbox--disabled,
+  .mw-theme--dark .mw-checkbox:disabled,
+  .mw-theme--dark .mw-checkbox--disabled {
+    border-color: GrayText;
+    opacity: 1;
+  }
+
+  .mw-checkbox:disabled::before,
+  .mw-checkbox.mw-checkbox--disabled::before {
+    background: GrayText;
+  }
+}

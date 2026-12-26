@@ -154,3 +154,34 @@
   --mw-switch-label-disabled: var(--mw-color-text-disabled);
   --mw-switch-focus-ring: var(--mw-color-focus, #5859fc);
 }
+
+/* Backgrounds are replaced in forced colors, so the track gets a real border and
+   every surface uses system colors, which are kept. */
+@media (forced-colors: active) {
+  .mw-switch,
+  .mw-theme--dark .mw-switch {
+    --mw-switch-track-off: Canvas;
+    --mw-switch-track-off-hover: Canvas;
+    --mw-switch-track-off-active: Canvas;
+    --mw-switch-track-off-disabled: Canvas;
+    --mw-switch-track-on: Highlight;
+    --mw-switch-track-on-hover: Highlight;
+    --mw-switch-track-on-active: Highlight;
+    --mw-switch-track-on-disabled: GrayText;
+    --mw-switch-thumb-off: CanvasText;
+    --mw-switch-thumb-off-disabled: GrayText;
+    --mw-switch-thumb-on: HighlightText;
+    --mw-switch-thumb-on-disabled: Canvas;
+    /* The thumb is placed inside the 1px border, so it stays 2px from the edge */
+    --mw-switch-thumb-offset: 1px;
+  }
+
+  .mw-switch__track {
+    box-sizing: border-box;
+    border: 1px solid CanvasText;
+  }
+
+  .mw-switch--disabled .mw-switch__track {
+    border-color: GrayText;
+  }
+}
