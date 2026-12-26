@@ -31,6 +31,13 @@ import { InputField, CheckboxField, PaginationField } from "@marwes-ui/react"
 
 Do not use adapter source paths, another framework's adapter, or a private component subpath. Check the [component catalog](https://marwes.io/docs/components/) or [`public-api.json`](https://marwes.io/ai/v1/public-api.json) for the exact export.
 
+## The select arrow is too far to the right, or there are two arrows
+
+There are two causes:
+
+- **A plain HTML `<select>`.** The browser draws its own arrow against the right edge. Use `SelectField` or `DropdownField` instead.
+- **Marwes earlier than 1.4.0 with `native: true`.** The browser arrow appeared beside the Marwes arrow. Upgrade to 1.4.0 or later, or leave `native` unset.
+
 ## Theme values are empty in JavaScript
 
 `mwTheme`, `mwThemeVars`, and values read through a CSS-in-JS `props.theme` bridge contain CSS references such as `var(--mw-color-primary-base)`. They are intended for CSS evaluation below the provider and are not resolved JavaScript values. Reading those references against `:root` can return an empty value because Marwes defines them on the provider element.

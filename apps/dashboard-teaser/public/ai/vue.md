@@ -2,6 +2,7 @@
 
 > Import and use real Marwes components from `@marwes-ui/vue`.
 > Do not invent `mw-*` replacement components or custom elements; use the adapter's documented public exports.
+> Do not replace a Marwes field with a plain HTML element such as `<select>` or `<input>`.
 
 Vue 3 components for the Marwes design system with default styling, typed theme tokens, accessibility contracts, and AI-readable semantics.
 
@@ -228,6 +229,21 @@ const descriptionProps: ParagraphProps = {
 ```
 
 For icon-only actions, use `IconButton` and name the button with `label`, `ariaLabel`, or `ariaLabelledBy`. An `ariaLabel` on a nested `Icon` names the image, not the interactive button.
+
+For dropdowns, use `SelectField` or `DropdownField`, not an HTML `<select>`. A plain `<select>` shows the browser's own arrow, pressed against the right edge. Leave `native` unset to get the Marwes dropdown; set `native: true` only when you want the browser's option list, for example on phones.
+
+```vue
+<SelectField
+  label="Country"
+  :select="{
+    placeholder: 'Choose a country',
+    options: [
+      { value: 'se', label: 'Sweden' },
+      { value: 'no', label: 'Norway' },
+    ],
+  }"
+/>
+```
 
 <!-- BEGIN GENERATED PUBLIC COMPONENTS -->
 ## Available Components
@@ -722,7 +738,7 @@ An agent can then follow a safer rule: if `data-confirmation-required="true"`, a
 Marwes Vue components are accessible because the adapter renders a shared core contract, not because each component hand-rolls ARIA in isolation.
 
 - Core recipes produce typed `a11y` output for roles, labels, described-by wiring, invalid state, disabled state, and semantic metadata.
-- Vue components prefer native DOM controls first: `button`, `input`, `select`, `textarea`, `hr`, and standard form wiring.
+- Vue components render native DOM controls internally where they fit: `button`, `input`, `textarea`, `hr`, and standard form wiring. In your app, use the Marwes component rather than the HTML element.
 - Field components connect visible labels, helper text, and errors through `id`, `for`, `aria-describedby`, `aria-invalid`, and polite error announcements.
 - Coordinated widgets carry explicit contracts: tabs wire `tablist`/`tab`/`tabpanel`, dialogs own dialog semantics, toasts expose live-region behavior, and purpose buttons expose risk metadata.
 - Storybook accessibility smoke checks run through the Storybook a11y addon for the promoted Vue families, and shared contract tests keep Vue aligned with React.

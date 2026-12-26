@@ -74,6 +74,7 @@ describe("dashboard AI publication", () => {
 
     expect(llmsTxt).toContain("Import and use real Marwes components")
     expect(llmsTxt).toContain("Do not invent `mw-*` replacement components")
+    expect(llmsTxt).toContain("never a plain HTML `<select>`")
     expect(index).toContain("Import and use real Marwes components")
     expect(index).toContain("Do not invent mw-* replacement components")
     for (const framework of ["react", "vue", "svelte"]) {
