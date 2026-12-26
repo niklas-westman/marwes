@@ -236,6 +236,21 @@ export function ProjectPanel() {
 
 For icon-only actions, use `IconButton` and name the button with `label`, `ariaLabel`, or `ariaLabelledBy`. An `ariaLabel` on a nested `Icon` names the image, not the interactive button.
 
+For dropdowns, use `SelectField` or `DropdownField`, not an HTML `<select>`. A plain `<select>` shows the browser's own arrow, pressed against the right edge. Leave `native` unset to get the Marwes dropdown; set `native: true` only when you want the browser's option list, for example on phones.
+
+```tsx
+<SelectField
+  label="Country"
+  select={{
+    placeholder: "Choose a country",
+    options: [
+      { value: "se", label: "Sweden" },
+      { value: "no", label: "Norway" },
+    ],
+  }}
+/>
+```
+
 <!-- BEGIN GENERATED PUBLIC COMPONENTS -->
 ## Available Components
 
@@ -737,7 +752,7 @@ import { Button, ButtonAction, ButtonSize, ButtonVariant } from "@marwes-ui/reac
 Marwes React components are accessible because the adapter renders a shared core contract, not because each component hand-rolls ARIA in isolation.
 
 - Core recipes produce typed `a11y` output for roles, labels, described-by wiring, invalid state, disabled state, and semantic metadata.
-- React components prefer native DOM controls first: `button`, `input`, `select`, `textarea`, `hr`, and standard form wiring.
+- React components render native DOM controls internally where they fit: `button`, `input`, `textarea`, `hr`, and standard form wiring. In your app, use the Marwes component rather than the HTML element.
 - Field components connect visible labels, helper text, and errors through `id`, `htmlFor`, `aria-describedby`, `aria-invalid`, and polite error announcements.
 - Coordinated widgets carry explicit contracts: tabs wire `tablist`/`tab`/`tabpanel`, dialogs own dialog semantics, toasts expose live-region behavior, and purpose buttons expose risk metadata.
 - Storybook accessibility smoke checks run through the Storybook a11y addon for the promoted React families, and shared contract tests keep React aligned with Vue.

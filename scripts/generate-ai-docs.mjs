@@ -116,6 +116,7 @@ function buildAiIndex(registry) {
     instructions: [
       "Import and use real Marwes components from @marwes-ui/react, @marwes-ui/vue, or @marwes-ui/svelte for the selected framework.",
       "Do not invent mw-* replacement components or custom elements. Use the public exports documented by the matching Marwes adapter.",
+      "Use SelectField or DropdownField for dropdowns, never a plain HTML select element, which shows a misplaced browser arrow. Leave native unset unless the browser's option list is wanted.",
       "Treat the complete component registry and the canonical semantic subset as different scopes; only the named canonical families share the cross-family semantic protocol.",
     ],
     registry,
@@ -142,6 +143,7 @@ function buildLlmsTxt(registry) {
     "",
     "- Import and use real Marwes components from `@marwes-ui/react`, `@marwes-ui/vue`, or `@marwes-ui/svelte` for the selected framework.",
     "- Do not invent `mw-*` replacement components or custom elements. Use the public exports documented by the matching Marwes adapter.",
+    "- Use `SelectField` or `DropdownField` for dropdowns, never a plain HTML `<select>`, which shows a misplaced browser arrow. Leave `native` unset unless the browser's option list is wanted.",
     `- The complete registry documents ${registry.componentFamilyCount} component families. The canonical cross-family semantic subset contains ${registry.canonicalSemanticFamilyCount}: ${canonicalFamilies}.`,
     "- Use the complete component registry for family discovery and the canonical artifacts for shared semantic and purpose contracts.",
     "",
@@ -214,6 +216,7 @@ function buildFrameworkGuide(resource, sourceContent) {
     "",
     `> Import and use real Marwes components from \`@marwes-ui/${resource.framework}\`.`,
     "> Do not invent `mw-*` replacement components or custom elements; use the adapter's documented public exports.",
+    "> Do not replace a Marwes field with a plain HTML element such as `<select>` or `<input>`.",
     "",
     readme,
   ].join("\n")

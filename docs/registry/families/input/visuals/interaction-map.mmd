@@ -2,8 +2,9 @@ flowchart LR
   Field["Field wrappers\nInputField SelectField TextareaField"] --> Helpers["build*FieldA11yIds()"]
   Helpers --> NativeWiring["aria-labelledby aria-describedby aria-invalid"]
 
-  Select["Select / SelectField"] --> NativeFirst["default mode = native"]
-  Dropdown["DropdownField"] --> CustomPath["explicit custom dropdown presentation"]
+  Select["Select atom"] --> NativeFirst["native select element, Marwes arrow"]
+  SelectFields["SelectField DropdownField"] --> CustomPath["default: Marwes dropdown"]
+  SelectFields -- "native: true" --> NativeFirst
 
   Otp["InputOtp"] --> Segmented["segmented code entry\nshared contract coverage"]
   RichText["RichText / RichTextField"] --> Editable["contentEditable editor"]

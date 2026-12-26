@@ -212,8 +212,9 @@ flowchart LR
   Field["Field wrappers\nInputField SelectField TextareaField"] --> Helpers["build*FieldA11yIds()"]
   Helpers --> NativeWiring["aria-labelledby aria-describedby aria-invalid"]
 
-  Select["Select / SelectField"] --> NativeFirst["default mode = native"]
-  Dropdown["DropdownField"] --> CustomPath["explicit custom dropdown presentation"]
+  Select["Select atom"] --> NativeFirst["native select element, Marwes arrow"]
+  SelectFields["SelectField DropdownField"] --> CustomPath["default: Marwes dropdown"]
+  SelectFields -- "native: true" --> NativeFirst
 
   Otp["InputOtp"] --> Segmented["segmented code entry\nshared contract coverage"]
   RichText["RichText / RichTextField"] --> Editable["contentEditable editor"]
@@ -235,8 +236,8 @@ Source copy: [`visuals/interaction-map.mmd`](./visuals/interaction-map.mmd)
 ## Philosophy
 
 - **Group text-like entry in one family.** Marwes treats plain text, multiline text, selects, OTP, and rich text as one input-domain cluster.
-- **Prefer native controls first.** `Input`, `Textarea`, and default `Select` should preserve browser semantics whenever possible.
-- **Keep custom presentation explicit.** `DropdownField` is the purpose-level opt-in for the custom Marwes dropdown presentation.
+- **Prefer native controls first.** `Input`, `Textarea`, and the `Select` atom should preserve browser semantics whenever possible.
+- **Default fields to the Marwes dropdown.** `SelectField` and `DropdownField` use the custom presentation unless `native: true` opts in to the browser option list.
 - **Use fields to own UX wiring.** `InputField`, `SelectField`, `TextareaField`, and `RichTextField` should own visible labels, helper text, error text, and described-by wiring.
 - **Be honest about rich-text risk.** `RichText` is shipped, but it remains a manual-review-heavy component because the editor relies on `contentEditable` and browser editing behavior.
 
