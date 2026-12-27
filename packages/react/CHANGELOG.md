@@ -1,5 +1,31 @@
 # @marwes-ui/react
 
+## 1.11.1
+
+### Patch Changes
+
+- [#82](https://github.com/niklas-westman/marwes/pull/82) [`99c0edc`](https://github.com/niklas-westman/marwes/commit/99c0edc19969ef9dc162d9166bc4b0c280f1a846) Thanks [@niklas-westman](https://github.com/niklas-westman)! - Keep Radio, Checkbox and Switch usable in forced-colors mode (Windows high
+  contrast). A selected Radio now shows its dot, and Checkbox and Switch keep their
+  outline, mark and checked state instead of disappearing.
+
+- [#81](https://github.com/niklas-westman/marwes/pull/81) [`81be1a8`](https://github.com/niklas-westman/marwes/commit/81be1a83fd23b100629366df8ee0a165991c61cf) Thanks [@niklas-westman](https://github.com/niklas-westman)! - Align the Radio control with Figma in light and dark mode. The ring uses the
+  medium border role by default, the strong role on hover, the brand role when
+  pressed and the status error role when invalid. Disabled radios no longer apply
+  element opacity; they use the disabled surface, low border and disabled dot
+  roles, keep a distinct ring in forced-colors mode and take precedence over the
+  invalid styling. The light default surface now uses the primary surface.
+
+  The ring is now 1.5px and drawn inside the control with `box-shadow` instead of
+  `border`. To recolour it, set `--mw-radio-border` rather than `border-color`. In
+  RadioGroupField, option labels use the muted text role on hover, and disabled
+  options use the disabled text role instead of fading the whole row.
+
+- [#83](https://github.com/niklas-westman/marwes/pull/83) [`e3d27c3`](https://github.com/niklas-westman/marwes/commit/e3d27c32ce4fa57233bc76c6a01e6222127fe49a) Thanks [@niklas-westman](https://github.com/niklas-westman)! - Document how to build dropdowns: use `SelectField` or `DropdownField` instead of a
+  plain HTML `<select>`, and leave `native` unset for the Marwes dropdown.
+- Updated dependencies [[`99c0edc`](https://github.com/niklas-westman/marwes/commit/99c0edc19969ef9dc162d9166bc4b0c280f1a846), [`81be1a8`](https://github.com/niklas-westman/marwes/commit/81be1a83fd23b100629366df8ee0a165991c61cf), [`e3d27c3`](https://github.com/niklas-westman/marwes/commit/e3d27c32ce4fa57233bc76c6a01e6222127fe49a)]:
+  - @marwes-ui/core@1.11.1
+  - @marwes-ui/presets@1.11.1
+
 ## 1.11.0
 
 ### Minor Changes
