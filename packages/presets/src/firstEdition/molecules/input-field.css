@@ -145,6 +145,11 @@
 /* Hover — forward to wrapper when symbol is present */
 .mw-input-field__input-wrapper:has(.mw-input-field__leading-symbol):hover:not(:has(:disabled)):not(
     :has(:focus)
+  ):not(
+    :where(
+        .mw-input-field--invalid .mw-input-field__input-wrapper,
+        :has(.mw-input--danger, .mw-input--success)
+      )
   ) {
   border-color: color-mix(in srgb, var(--mw-color-border) 70%, var(--mw-color-text));
 }

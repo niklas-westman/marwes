@@ -26,7 +26,9 @@
 }
 
 /* Hover state (pressed in Figma) - node 1:989 */
-.mw-input:hover:not(:disabled):not(:focus) {
+.mw-input:hover:not(:disabled):not(:focus):not(
+    :where(.is-invalid, .mw-input--danger, .mw-input--success)
+  ) {
   border-color: color-mix(in srgb, var(--mw-color-border) 70%, var(--mw-color-text));
 }
 

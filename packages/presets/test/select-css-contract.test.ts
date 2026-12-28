@@ -9,6 +9,9 @@ import { describe, expect, it } from "vitest"
 const pkgDir = resolve(fileURLToPath(new URL("..", import.meta.url)))
 const selectCssPath = resolve(pkgDir, "src/firstEdition/select.css")
 
+// Ignores line breaks and spaces, so reformatting a rule does not fail the test.
+const compact = (text: string) => text.replace(/\s+/g, "")
+
 describe("firstEdition select css contract", () => {
   it("styles the native control with shared input tokens and custom chrome", () => {
     const css = readFileSync(selectCssPath, "utf8")
@@ -78,5 +81,17 @@ describe("firstEdition select css contract", () => {
     expect(css).not.toContain(".mw-input-field--select-date .mw-input-field__label p")
     expect(css).not.toContain(".mw-input-field--select-date .mw-input-field__helper p")
     expect(css).not.toContain(".mw-input-field--select-date .mw-input-field__error p")
+  })
+
+  it("keeps the state borders while the native select or the custom trigger is hovered", () => {
+    const css = compact(readFileSync(selectCssPath, "utf8"))
+
+    const nativeRule =
+      ".mw-select:hover:not(:disabled):not(:focus):not(:where(.is-invalid, .mw-select--danger, .mw-select--success)) {"
+    expect(css).toContain(compact(nativeRule))
+
+    const triggerRule =
+      ".mw-select-field__trigger:hover:not(:disabled):not(:focus-visible):not(:where(.is-invalid)) {"
+    expect(css).toContain(compact(triggerRule))
   })
 })

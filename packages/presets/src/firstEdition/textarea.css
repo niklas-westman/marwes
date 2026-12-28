@@ -25,7 +25,9 @@
   color: var(--mw-color-text-muted);
 }
 
-.mw-textarea:hover:not(:disabled):not(:focus) {
+.mw-textarea:hover:not(:disabled):not(:focus):not(
+    :where(.is-invalid, .mw-textarea--danger, .mw-textarea--success)
+  ) {
   border-color: color-mix(in srgb, var(--mw-color-border) 70%, var(--mw-color-text));
 }
 
