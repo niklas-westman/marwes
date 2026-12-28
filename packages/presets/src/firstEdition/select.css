@@ -171,7 +171,7 @@
   color: var(--mw-color-text);
 }
 
-.mw-select-field__trigger:hover:not(:disabled):not(:focus-visible) {
+.mw-select-field__trigger:hover:not(:disabled):not(:focus-visible):not(:where(.is-invalid)) {
   border-color: color-mix(in srgb, var(--mw-color-border) 70%, var(--mw-color-text));
 }
 
@@ -268,7 +268,9 @@
   color: var(--mw-dropdown-item-check);
 }
 
-.mw-select:hover:not(:disabled):not(:focus) {
+.mw-select:hover:not(:disabled):not(:focus):not(
+    :where(.is-invalid, .mw-select--danger, .mw-select--success)
+  ) {
   border-color: color-mix(in srgb, var(--mw-color-border) 70%, var(--mw-color-text));
 }
 
