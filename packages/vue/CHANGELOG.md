@@ -1,5 +1,15 @@
 # @marwes-ui/vue
 
+## 1.11.2
+
+### Patch Changes
+
+- [#85](https://github.com/niklas-westman/marwes/pull/85) [`4283eff`](https://github.com/niklas-westman/marwes/commit/4283eff729069ae5727f930824aa28f7cff34fc4) Thanks [@niklas-westman](https://github.com/niklas-westman)! - Keep the red or green border of invalid, danger and success fields when you point at them, in
+  `Input`, `Textarea`, `Select` and fields with a leading symbol such as `CurrencyField`.
+- Updated dependencies [[`4283eff`](https://github.com/niklas-westman/marwes/commit/4283eff729069ae5727f930824aa28f7cff34fc4)]:
+  - @marwes-ui/core@1.11.2
+  - @marwes-ui/presets@1.11.2
+
 ## 1.11.1
 
 ### Patch Changes
